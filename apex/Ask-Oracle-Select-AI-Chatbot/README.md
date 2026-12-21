@@ -42,28 +42,28 @@ Teams can use the same application to configure Select AI profiles, manage vecto
 
 ### Redesigned home page and Suggested Prompts
 
-![Ask Oracle 5.1 home page with Suggested Prompt cards](screenshots/homepage-suggested-prompts.png)
+![Ask Oracle 5.1 home page with Suggested Prompt cards](../../images/ask-oracle-5-1-homepage-suggested-prompts.png)
 
 ### Suggested Prompts configuration
 
-![Suggested Prompts settings for an agent team](screenshots/suggested-prompts-settings.png)
+![Suggested Prompts settings for an agent team](../../images/ask-oracle-5-1-suggested-prompts-settings.png)
 
 ### Token Usage dashboard
 
-![Token Usage dashboard with filters, auto-refresh, totals, and workflow chart](screenshots/token-usage-dashboard.png)
+![Token Usage dashboard with filters, auto-refresh, totals, and workflow chart](../../images/ask-oracle-5-1-token-usage-dashboard.png)
 
 ### Application branding
 
-![Admin Settings with application identity, home description, logo, and preview](screenshots/admin-settings-branding.png)
+![Admin Settings with application identity, home description, logo, and preview](../../images/ask-oracle-5-1-admin-settings-branding.png)
 
 ## Repository contents
 
 | Path | Purpose |
 | --- | --- |
-| `ADB-AskOracle-SelectAI-Chatbot-5.1.sql` | Oracle APEX application export for Ask Oracle Select AI Release 5.1. It includes supporting objects and was generated with Oracle APEX 26.1.6. |
+| `ADB-AskOracle-SelectAI-Chatbot-2026-12-21.sql` | Dated Oracle APEX application export for Ask Oracle Select AI Release 5.1. It includes the refreshed About page, supporting objects, and was generated with Oracle APEX 26.1.6. |
 | `ask_oracle_chat_widget.js` | Optional JavaScript launcher for embedding Ask Oracle in another APEX application. |
 | `ask_oracle_chat_widget.css` | Optional styling for the embedded launcher. |
-| `screenshots/` | Images used by this README. |
+| `../../images/ask-oracle-5-1-*.png` | Shared screenshots used by this README. Store these files in the repository's `apex/images` directory. |
 | `README.md` | GitHub release overview, setup guidance, and troubleshooting notes. |
 | `README.html` | Browser-friendly local preview of this README. |
 
@@ -123,7 +123,7 @@ Without the optional DBA-view grant, administrators see schema-level usage from 
 
 ## Installation
 
-1. Download or clone this repository and locate `ADB-AskOracle-SelectAI-Chatbot-5.1.sql`.
+1. Download or clone this repository and locate `ADB-AskOracle-SelectAI-Chatbot-2026-12-21.sql`.
 2. Sign in to the target Oracle APEX workspace as an administrator or developer with permission to import applications.
 3. Open **App Builder**, select **Import**, choose the SQL export, and complete the import wizard.
 4. Select the fresh parsing schema and install the included supporting objects.
