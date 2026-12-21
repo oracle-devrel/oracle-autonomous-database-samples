@@ -1,185 +1,198 @@
-# Ask Oracle Select AI 5.0.0.2
+# Ask Oracle Select AI 5.1
 
-See the [Release 5.0.0.2 guide](V%205.0.0.2/README.md) for the version-specific installation notes. Older release exports remain available in the table below.
+Ask Oracle Select AI is an Oracle APEX application that provides a low-code interface to Oracle Select AI on Oracle AI Database and Autonomous AI Database. It brings conversational AI, natural-language-to-SQL (NL2SQL), Retrieval-Augmented Generation (RAG), data visualization, and Select AI agent experiences into one application that you can inspect, customize, govern, and extend.
 
-Ask Oracle Select AI is an Oracle APEX application that provides a low-code interface to Oracle Select AI on Oracle AI Database and Autonomous AI Database. It brings conversational AI, natural-language-to-SQL (NL2SQL), Retrieval-Augmented Generation (RAG), and agent experiences into one application that you can inspect, customize, and extend.
+Release 5.1 introduces a redesigned home experience, configurable Suggested Prompts, expanded Token Usage observability, improved access setup, application branding, APEX embedding, and chart enhancements while retaining the capabilities from Release 5.0. This app is compatible with Oracle APEX 24 and Oracle APEX 26.
 
-Release 5.0 evolves the original conversational interface into a low-code application platform for configuring, governing, and deploying Select AI-powered experiences.
-The 5.0.0.2 application export was generated with Oracle APEX **26.1.6**. It requires APEX 26.1.6 or later; it cannot be imported into APEX 24.
+## What's new in Release 5.1
 
-## What's new in Release 5.0.0.2
+- **Redesigned home page and navigation** — a modern home page, compact collapsible sidebar, clearer conversation modes, responsive prompt bar, running/unread chat indicators, and configurable home description.
+- **Token Usage dashboard** — analyze input, output, reasoning, cached, prediction, and total tokens by workflow, user, profile, provider, model, agent, and task. Auto-refresh is off by default and can be configured from 1 to 15 minutes.
+- **Suggested Prompts** — administrators and developers can create prompt cards for each agent team, NL2SQL profile, or RAG profile. Cards support titles, full prompts, and icons. The first six are shown on New chat and **Show more** expands the rest.
+- **First-time workspace access setup** — the first authenticated user can assign administrators, developers, and end users or skip setup and become the initial administrator.
+- **Expanded administration controls** — administrators can configure the app name, logo, prompt text, AI information message, home description, Homepage Feature Cards, Suggested Prompt visibility, and response actions.
+- **Database-wide Token Usage for administrators** — when the parsing schema has access to `DBA_CLOUD_AI_CONVERSATION_PROMPTS_EXT`, application administrators can review database-wide usage. Without the grant, the dashboard explains the requirement and shows schema-level usage.
+- **Visualization improvements** — expanded chart support for NL2SQL and agent responses, plus corrected labels for three-level Sankey charts.
+- **Improved response actions** — **Open in editor** is renamed **Code View** and appears last in the response action list. Token Usage controls are consistently available for NL2SQL, RAG, and agent responses when enabled.
+- **APEX Embedding** — generate, expand, inspect, and copy the host-region source used to launch Ask Oracle from another APEX application.
+- **Conversation and usage cleanup** — deleted parent conversations are excluded from Token Usage, so retained worker-task records are not displayed as **Untitled conversation**.
 
-Release 5.0.0.2 builds on the Release 5.0 agent and governance features with:
+## Why use Release 5.1?
 
-- **Supervisor Agent support** for coordinating agent workflows.
-- **Profile and agent configuration import/export** to move these configurations between environments.
-- **Chat history tags** to organize and separate conversations.
-- **Chat-only end-user access**; end users no longer have access to the Settings page.
-- **Chart generation and rendering improvements** for visualization prompts.
+Release 5.1 makes Ask Oracle easier for new users to understand and easier for administrators to govern. Suggested Prompts provide profile- and agent-specific starting points, the redesigned workspace improves navigation, and Token Usage provides clearer operational visibility across chat, NL2SQL, RAG, and agent workflows.
 
-## Why use Release 5.0.0.2?
-
-Release 5.0.0.2 helps teams run governed Select AI conversations and agent workflows. Coordinate agents with a Supervisor Agent, move profile and agent configurations between environments, organize chats with tags, and give end users a focused chat experience.
+Teams can use the same application to configure Select AI profiles, manage vector indexes, build sequential or supervisor-led agent teams, control end-user actions, customize branding, embed the chat experience in another APEX application, and review usage and logs.
 
 ## Key capabilities
 
-- **Chat** — converse directly with the LLM configured in an AI Profile.
-- **NL2SQL** — query Oracle AI Database using natural language and explain generated SQL.
-- **RAG** — ground responses in trusted text content using Retrieval-Augmented Generation and Oracle AI Vector Search.
-- **Agents and teams** — run Oracle Select AI Agent Framework agents and agent teams.
-- **Visual Agent Builder** — generate an initial team from natural language, then refine its teams, agents, tasks, and tools in one visual workflow before validating it.
-- **Agent Team Map** — view routing and relationships among teams, agents, tasks, and tools.
-- **Prebuilt agents** — install a provided agent through the application, then configure its required credentials, parameters, tools, and target resources, plus data access.
-- **Profiles and governance** — create, edit, validate, import, export, and reuse AI Profiles and agent configurations; configure application defaults, branding, and feature access.
-- **Conversation organization** — tag chat history to keep conversations organized.
-- **Charts** — generate and render charts from visualization prompts.
+- **Chat** — converse directly with the LLM configured in an AI Profile. For general chat, use the Chat action or clear **Database** in the NL2SQL controls.
+- **NL2SQL** — query Oracle AI Database using natural language, inspect generated SQL, explore results, explain SQL, and ask follow-up questions.
+- **RAG** — ground responses in trusted indexed content using Retrieval-Augmented Generation and Oracle AI Vector Search, review returned sources, and continue with follow-up questions.
+- **Agents and teams** — run Oracle Select AI Agent Framework agents and sequential or supervisor-led teams.
+- **Visual Agent Builder** — generate an initial team from natural language, then refine teams, agents, tasks, and tools before validation.
+- **Agent Team Map** — inspect routing and relationships among teams, agents, tasks, and tools.
+- **Prebuilt agents** — install provided agents and complete their environment-specific credentials, parameters, tools, target resources, and data access.
+- **Suggested Prompts** — configure reusable prompt cards per agent team or profile. Selecting a card submits its full prompt.
+- **Visualization** — request common and advanced charts, including bar, line, area, pie, donut, scatter, bubble, heatmap, treemap, Sankey, funnel, sunburst, gauge, waterfall, Gantt, network, and Mermaid diagrams when supported by the result shape.
+- **Profiles and governance** — create, edit, validate, and reuse AI Profiles; configure defaults, branding, role access, feature cards, Suggested Prompt visibility, and response actions.
+- **Usage and logs** — review Token Usage and Agent Logs, filter recorded values, enable optional auto-refresh, and distinguish running or unread conversations.
+- **APEX embedding** — add the Ask Oracle launcher to another APEX application using the included JavaScript, CSS, and generated Static Content region source.
 
-## User Interface
+## Screenshots
 
-![Agent Builder showing an agent team with its agents, tasks, and assigned tools](../images/agent_builder.png)
+### Redesigned home page and Suggested Prompts
 
-**Figure 1:** Visual Agent Builder for creating and refining an agent team, including its agents, tasks, and assigned tools.
+![Ask Oracle 5.1 home page with Suggested Prompt cards](screenshots/homepage-suggested-prompts.png)
 
-<br>
-<br>
-<br>
-<br>
+### Suggested Prompts configuration
 
-![Agent Team Map showing relationships among teams, agents, tasks, and tools](../images/agent_team_map.png)
+![Suggested Prompts settings for an agent team](screenshots/suggested-prompts-settings.png)
 
-**Figure 2:** Agent Team Map for reviewing the relationships among teams, agents, tasks, and tools.
+### Token Usage dashboard
 
-<br>
-<br>
+![Token Usage dashboard with filters, auto-refresh, totals, and workflow chart](screenshots/token-usage-dashboard.png)
 
-![AI Profile management screen for configuring an NL2SQL profile](../images/nl2sql_profile.png)
+### Application branding
 
-**Figure 3:** AI Profile management for configuring and validating an NL2SQL profile.
+![Admin Settings with application identity, home description, logo, and preview](screenshots/admin-settings-branding.png)
 
 ## Repository contents
 
-| Version | Application export | Release guide |
-| --- | --- | --- |
-| 5.0.0.2 | [`ADB-AskOracle-SelectAI-Chatbot-2026-11-18.sql`](V%205.0.0.2/ADB-AskOracle-SelectAI-Chatbot-2026-11-18.sql) | [Release README](V%205.0.0.2/README.md) |
-| 5.0.0.1 | [`ADB-AskOracle-Chatbot-2026-08-06.sql`](V%205.0.0.1/ADB-AskOracle-Chatbot-2026-08-06.sql) | [Release README](V%205.0.0.1/README.md) |
-| 5.0.0.0 | [`ADB-AskOracle-Chatbot-2026-07-23.sql`](V%205.0.0.0/ADB-AskOracle-Chatbot-2026-07-23.sql) | [Release README](V%205.0.0.0/README.md) |
-
-The [installation guide](https://github.com/oracle-devrel/oracle-autonomous-database-samples/blob/main/apex/Ask-Oracle-Select-AI-Chatbot/Ask%20Oracle%20App%20Installation%20Steps.pdf) and [installation video](https://github.com/oracle-devrel/oracle-autonomous-database-samples/blob/main/apex/images/Ask%20Oracle%20App%20Installation%20video.mp4) are also available in the repository.
-
-Prebuilt agent definitions are included with the application export and become available in the **Prebuilt Agents** interface after import. Installing an agent is only the first step: configure its credentials, parameters, tools, and target resources, plus least-privilege data access, before using it. This version does not include standalone prebuilt-agent definition files outside the application export.
+| Path | Purpose |
+| --- | --- |
+| `ADB-AskOracle-SelectAI-Chatbot-5.1.sql` | Oracle APEX application export for Ask Oracle Select AI Release 5.1. It includes supporting objects and was generated with Oracle APEX 26.1.6. |
+| `ask_oracle_chat_widget.js` | Optional JavaScript launcher for embedding Ask Oracle in another APEX application. |
+| `ask_oracle_chat_widget.css` | Optional styling for the embedded launcher. |
+| `screenshots/` | Images used by this README. |
+| `README.md` | GitHub release overview, setup guidance, and troubleshooting notes. |
+| `README.html` | Browser-friendly local preview of this README. |
 
 ## Prerequisites and compatibility
 
-Use a supported Oracle AI Database or Autonomous AI Database deployment where Oracle APEX and Oracle Select AI are available. This export was generated with Oracle APEX **26.1.6** and requires APEX 26.1.6 or later. Oracle documents that an application created in a specific APEX release cannot be imported into an earlier version, so this export is not compatible with APEX 24. Agent capabilities additionally require a deployment that supports the Oracle Select AI Agent Framework. Confirm feature availability, supported providers, and version requirements for your target database service before deployment. See Oracle's [APEX import guidance](https://docs.oracle.com/en/database/oracle/apex/24.2/htmdb/importing-export-files.html).
+Use a supported Oracle AI Database or Autonomous AI Database deployment where Oracle APEX and Oracle Select AI are available. Confirm NL2SQL, RAG, and Agent Framework availability for the target database release in the [Select AI and Select AI Agent Capability Matrix](https://docs.oracle.com/en/database/oracle/oracle-database/26/saicm/).
+
+The application code is compatible with Oracle APEX 24 and Oracle APEX 26. The bundled export was generated with **Oracle APEX 26.1.6** and can be imported into APEX 26.1.6 or later. Oracle APEX does not allow an application export created on a newer release to be imported into an earlier release. For APEX 24, use an export generated from a compatible APEX 24 environment.
 
 ### App installation prerequisites
 
-#### Base application permissions
+### Base application permissions
 
-The following package permissions are required for the application install schema. Replace `<APP_INSTALL_SCHEMA>` with the schema used to install and run the application:
+Replace `<APP_INSTALL_SCHEMA>` with the schema used to install and run the application:
 
 ```sql
 grant execute on dbms_cloud to <APP_INSTALL_SCHEMA>;
 grant execute on dbms_cloud_ai to <APP_INSTALL_SCHEMA>;
 ```
 
-The install schema also needs an AI provider credential and access to the provider endpoint. For providers outside OCI Generative AI, a DBA may need to grant network ACL access for the applicable provider host. Create or make available the credential and AI Profile before testing the application.
+The install schema also needs an AI provider credential, access to the provider endpoint, quota to create the supporting objects, and privileges on the schemas and objects used by NL2SQL.
 
-#### Optional feature permissions
+### Optional feature permissions
 
-Grant only the permissions needed for enabled features:
+Grant only the permissions required for enabled features:
 
 ```sql
--- Required for Agent Framework and prebuilt agents
+-- Required for Select AI Agent Framework and prebuilt agents
 grant execute on dbms_cloud_ai_agent to <APP_INSTALL_SCHEMA>;
+
+-- Optional database-wide Token Usage for application administrators
+grant select on dba_cloud_ai_conversation_prompts_ext to <APP_INSTALL_SCHEMA>;
 ```
 
-#### DBA-only schema provisioning
-
-The following are DBA-run provisioning steps for a new application install schema. They are not commands the application parsing schema should execute. Use only the specific object privileges and tablespace quota required by your environment; do not grant `CONNECT` or `RESOURCE` as the baseline.
-
-```sql
-create user <APP_INSTALL_SCHEMA> identified by <STRONG_PASSWORD>;
-
-grant create session, create table, create sequence, create procedure, create view to <APP_INSTALL_SCHEMA>;
-grant read on directory data_pump_dir to <APP_INSTALL_SCHEMA>;
-alter user <APP_INSTALL_SCHEMA> quota <QUOTA> on <TABLESPACE>;
-```
+Without the optional DBA-view grant, administrators see schema-level usage from `USER_CLOUD_AI_CONVERSATION_PROMPTS_EXT`. Developers and end users do not receive database-wide access through the application role.
 
 ### Minimum setup: Chat and NL2SQL
 
-- An APEX workspace and parsing schema. Import as that schema, or use a database account with `APEX_ADMINISTRATOR_ROLE`.
-- A Select AI provider credential, a supported model, and an AI Profile that the parsing schema can use.
+- An APEX workspace and parsing schema.
+- A Select AI provider credential, supported model, and AI Profile that the parsing schema can use.
+- Direct access to the tables and views configured for NL2SQL.
 
 ### Optional setup: RAG
 
-- A RAG AI Profile and trusted content indexed through Select AI or the Ask Oracle application interface.
-- An Oracle AI Vector Search vector index created for that RAG configuration. When the selected provider supplies a default embedding model, explicit embedding-model configuration may not be required.
+- A RAG AI Profile and trusted content indexed through Select AI or the Ask Oracle interface.
+- An Oracle AI Vector Search vector index created for that RAG configuration.
+- Required embedding provider, document source, pipeline, and network access.
 
 ### Optional setup: Agent Framework and prebuilt agents
 
-- Oracle Select AI Agent Framework available and configured in the target database service.
-- An agent team selected in the application for agent conversations.
-- For each prebuilt agent, configuration of its required credentials, parameters, tools, and target resources, plus data access. Do not assume an installed agent is ready for use without this environment-specific setup.
+- Oracle Select AI Agent Framework available in the target database release.
+- Direct `EXECUTE` access to `DBMS_CLOUD_AI_AGENT`.
+- An enabled agent team selected in the application.
+- Environment-specific credentials, parameters, tools, target resources, and data access for each agent.
 
-> **Safety note:** Test the application, RAG indexes, and agent teams in a non-production environment first. Apply least privilege to the parsing schema and to every credential, tool, and data source used by the application.
+**Safety note:** Test the application, profiles, RAG indexes, and agent teams in a non-production environment first. Apply least privilege to the parsing schema and to every credential, tool, and data source.
 
 ## Installation
 
-1. Download or clone this repository and locate the [5.0.0.2 application export](V%205.0.0.2/ADB-AskOracle-SelectAI-Chatbot-2026-11-18.sql).
-2. Sign in to the target Oracle APEX workspace as a workspace administrator or developer with permission to import applications.
-3. Open **App Builder**, select **Import**, choose the SQL export, and complete the import wizard. Choose the target parsing schema when prompted.
-4. Review the supporting-object installation during the import. The application export includes supporting objects; allow the import to install them when appropriate for your environment.
-5. Open the imported application and configure its Select AI Profiles, conversation defaults, and access controls. Configure RAG profiles and vector indexes only if you plan to use RAG; configure an agent team only if you plan to use agents.
-6. Run the application and complete the validation checks below.
+1. Download or clone this repository and locate `ADB-AskOracle-SelectAI-Chatbot-5.1.sql`.
+2. Sign in to the target Oracle APEX workspace as an administrator or developer with permission to import applications.
+3. Open **App Builder**, select **Import**, choose the SQL export, and complete the import wizard.
+4. Select the fresh parsing schema and install the included supporting objects.
+5. Configure the authentication scheme and provision the accounts that can sign in.
+6. Open **Security Attributes → Session State Protection → Expire Bookmarks** to reset the application's checksum salt. This invalidates bookmarked URLs that contain older checksums.
+7. Run the application and complete the initial workspace access setup.
 
-For an illustrated import procedure, see the [installation guide](https://github.com/oracle-devrel/oracle-autonomous-database-samples/blob/main/apex/Ask-Oracle-Select-AI-Chatbot/Ask%20Oracle%20App%20Installation%20Steps.pdf), [watch the installation video on YouTube](https://youtu.be/kjeQ2AC3TFo), or [download the MP4 from this repository](https://github.com/oracle-devrel/oracle-autonomous-database-samples/blob/main/apex/images/Ask%20Oracle%20App%20Installation%20video.mp4). GitHub does not reliably provide in-page MP4 playback for repository README content.
+### Upgrade note for Release 5.0.x
+
+The Release 5.1 supporting-object installer is intended for a fresh parsing schema. No in-place Release 5.0.x-to-5.1 migration script is included. Back up the existing application and schema, install Release 5.1 in a fresh schema, manually move supported profile and agent definition files, and validate every enabled workflow before cutover.
+
+Running the installer over an existing schema can recreate local conversation, pin, timing, agent UI configuration, visualization log, performance log, and share-URL tables. Retain the old environment until the Release 5.1 deployment is accepted.
 
 ## Configuration
 
 Configure the application before making it available to end users:
 
-- **AI Profiles:** Create or select the profiles for Chat, NL2SQL, RAG, and agents. Validate the provider credential, model, and profile settings.
-- **Conversation defaults:** Choose the default conversation mode and the default NL2SQL Profile, RAG Profile, and optional Agent Team.
-- **RAG:** Select the RAG AI Profile, Oracle AI Vector Search vector index, and retrieval settings. Use the provider default embedding model where applicable, then load and index trusted content before testing retrieval.
-- **Agents:** Use Agent Builder to create or refine teams, agents, tasks, and tools; validate the team before assigning it as a default. For a prebuilt agent, complete its required environment-specific configuration before validation.
-- **Import and export:** Import or export AI Profile and agent configurations as needed for your environment.
-- **Governance:** Set application name, logo, branding, navigation, and permissions for actions such as SQL Editor, exports, deletion, conversation timer, and agent reasoning. End users are limited to the chat experience and do not have Settings page access.
+- **Workspace access:** Assign administrators, developers, and end users. If initial setup is skipped, the signed-in user becomes the first administrator.
+- **AI Profiles:** Create or select profiles for Chat, NL2SQL, RAG, and agents. Validate the credential, model, and provider settings.
+- **Conversation defaults:** Choose the default conversation mode, NL2SQL profile, RAG profile, and optional agent team.
+- **RAG:** Select the RAG profile, vector index, and retrieval settings, then load and index trusted content.
+- **Agents:** Build or refine teams, agents, tasks, and tools; validate the team before making it available to users.
+- **Suggested Prompts:** Add titles, full prompts, and icons for an agent team or profile. Administrators control visibility; developers can manage prompt content.
+- **Branding:** Configure the app name, logo, prompt title, placeholder, home description, and AI information message.
+- **Governance:** Configure Homepage Feature Cards and response actions such as Token Usage, Code View, exports, deletion, timer, and agent reasoning.
+- **Token Usage:** Grant the optional DBA view if administrators require database-wide metrics. Auto-refresh is off by default and returns to off after a page reload.
+- **APEX Embedding:** Configure allowed host application IDs and the Ask Oracle URL, upload the included widget files to the host app, and use the narrowest **Security Attributes → Browser Security → Embed in Frames** option that permits the intended host.
 
 ## Quick start and validation
 
-After configuration, verify each enabled capability with a prompt appropriate for your data:
+After configuration, verify every enabled capability with a prompt appropriate for your data:
 
 | Capability | Example validation |
 | --- | --- |
-| Chat | Ask a general question supported by the configured model. |
-| NL2SQL | Ask a question about a table the parsing schema can query, such as “How many orders were created this month?” |
-| RAG | Ask a question answered by content you have loaded into the configured vector index. |
+| Chat | Clear **Database** or choose Chat, then ask a general question supported by the configured model. |
+| NL2SQL | Ask a question about a table the parsing schema can query, then review **Show SQL**, **Explore**, or **Explain**. |
+| RAG | Ask a question answered by indexed content, inspect the returned sources, and ask a follow-up question. |
 | Agents | Select an agent team and ask it to complete a task that uses its configured tools. |
+| Suggested Prompts | Open New chat, select a prompt card, and confirm that its full prompt is submitted. Use **Show more** when more than six prompts exist. |
+| Token Usage | Run a workflow, open Token Usage, apply two Recorded values, and test manual refresh and optional auto-refresh. Multiple Recorded values are ORed; the other filters are applied with them. |
+| APEX Embedding | Open the host application and confirm that the launcher opens Ask Oracle and completes authentication. |
 
 ## Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
+| APEX rejects the import | The bundled export requires APEX 26.1.6 or later. For APEX 24, use an export generated by a compatible APEX 24 environment. |
 | No AI Profile is available | Create or grant access to a Select AI Profile for the parsing schema, then select it in the application defaults. |
-| Provider, credential, or model error | Verify the provider credential, model name and availability, network policy, and the profile configuration. |
-| NL2SQL cannot query data | Verify grants and synonyms for the parsing schema, and confirm the profile is configured for the intended schemas and objects. |
-| RAG returns no relevant results | Confirm the correct embedding model, vector index, indexed content, and retrieval settings are configured. |
-| Agent option is unavailable or fails | Confirm Agent Framework configuration, validate the agent team, and select the team in the conversation settings. |
-| A prebuilt agent cannot run | Complete the agent's required credential, parameter, tool, target-resource, and data-access configuration, then validate it before use. |
-| A button or feature is missing | Review the application's action controls and button-level access settings for the current user. |
+| Provider, credential, or model error | Verify the provider credential, model availability, network policy, and profile configuration. |
+| NL2SQL cannot query data | Verify object grants and confirm the profile contains the intended schemas, tables, and views. |
+| General chat unexpectedly queries data | Clear **Database** in the NL2SQL controls or choose the Chat action. |
+| RAG returns no relevant results | Confirm the profile, embedding model, vector index, indexed content, and retrieval settings. |
+| Agent mode is unavailable or fails | Confirm Agent Framework support, the direct package grant, a validated team, and complete tool/resource configuration. |
+| Token Usage is empty | Reset filters, check the date range and time zone, and confirm that the provider/database recorded token counts. |
+| An administrator sees the database-wide warning | Grant direct `SELECT` access on `DBA_CLOUD_AI_CONVERSATION_PROMPTS_EXT` to the parsing schema. |
+| A button, prompt card, or feature card is missing | Review Admin Settings, role assignments, Suggested Prompt visibility, Homepage Feature Cards, and response-action controls. |
+| Embedded chat does not open | Check the allowed host app ID, widget files, generated HTML, target URL, authentication, Content Security Policy, and **Embed in Frames** setting. |
 
 ## Resources
 
-- [Oracle Autonomous AI Database Select AI](https://www.oracle.com/autonomous-database/select-ai/)
-- [Getting started with Select AI](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/select-ai-get-started.html)
-- [Manage AI Profiles](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/select-ai-manage-profiles.html)
-- [Oracle Select AI Agent Framework](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/select-ai-agent.html)
+- [Select AI for Oracle Autonomous AI Database](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/select-ai.html)
+- [Oracle AI Database Select AI User's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/selai/)
+- [Manage AI Profiles](https://docs.oracle.com/en/database/oracle/oracle-database/26/selai/manage-ai-profiles.html)
+- [Select AI Agent Framework](https://docs.oracle.com/en/database/oracle/oracle-database/26/selai/select-ai-agent1.html)
+- [Select AI and Select AI Agent Capability Matrix](https://docs.oracle.com/en/database/oracle/oracle-database/26/saicm/)
 - [Oracle APEX](https://apex.oracle.com/)
-- [Oracle APEX in Autonomous AI Database](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/application-express-autonomous-database.html)
 
 ## License
 
 Copyright (c) 2026 Oracle and/or its affiliates.
 
-Licensed under the [Universal Permissive License (UPL), Version 1.0](https://oss.oracle.com/licenses/upl/).
+Licensed under the Universal Permissive License (UPL), Version 1.0.
