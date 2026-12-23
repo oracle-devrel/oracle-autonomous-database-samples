@@ -46,19 +46,19 @@ Teams can use the same application to configure Select AI profiles, manage vecto
 
 ### Redesigned home page and Suggested Prompts
 
-![Ask Oracle 5.1 home page with Suggested Prompt cards](../../images/ask-oracle-5-1-homepage-suggested-prompts.png)
+![Ask Oracle 5.1 home page with Suggested Prompt cards](../images/ask-oracle-5-1-homepage-suggested-prompts.png)
 
 ### Suggested Prompts configuration
 
-![Suggested Prompts settings for an agent team](../../images/ask-oracle-5-1-suggested-prompts-settings.png)
+![Suggested Prompts settings for an agent team](../images/ask-oracle-5-1-suggested-prompts-settings.png)
 
 ### Token Usage dashboard
 
-![Token Usage dashboard with filters, auto-refresh, totals, and workflow chart](../../images/ask-oracle-5-1-token-usage-dashboard.png)
+![Token Usage dashboard with filters, auto-refresh, totals, and workflow chart](../images/ask-oracle-5-1-token-usage-dashboard.png)
 
 ### Application branding
 
-![Admin Settings with application identity, home description, logo, and preview](../../images/ask-oracle-5-1-admin-settings-branding.png)
+![Admin Settings with application identity, home description, logo, and preview](../images/ask-oracle-5-1-admin-settings-branding.png)
 
 ## Repository contents
 
